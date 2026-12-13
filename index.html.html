@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مأموریت نجات دانشمند کوچک | نماد علمی</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--bg:#f4f7ff;--ink:#172033;--muted:#64748b;--green:#15803d;--red:#b91c1c;--gold:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eaf1ff,#f8faff);font-family:Tahoma,Arial,sans-serif;color:var(--ink);padding:16px}
+.wrap{max-width:760px;margin:0 auto}.hero{background:linear-gradient(135deg,#172554,#1e40af);color:white;padding:24px;border-radius:22px;box-shadow:0 12px 30px #17255425}
+h1{font-size:clamp(22px,4vw,32px);margin:0 0 8px}.sub{color:#dbeafe;line-height:1.9}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#ffffff18;border:1px solid #ffffff20;border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:24px;color:#fde68a}.stat span{font-size:12px;color:#dbeafe}
+.panel{background:white;border:1px solid #e2e8f0;border-radius:20px;padding:20px;margin-top:16px;box-shadow:0 8px 24px #1725540d}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:bold}.tag{background:#dbeafe;color:#1d4ed8;padding:7px 11px;border-radius:99px;font-size:12px}.bar{height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:14px 0 20px}.bar>i{display:block;height:100%;background:#3b82f6;width:0;transition:.3s}
+.question{font-size:19px;font-weight:bold;line-height:2;background:#f1f5f9;padding:18px;border-radius:15px;margin-bottom:16px}.hint{font-size:13px;color:var(--muted);line-height:1.8}
+.option{width:100%;text-align:right;background:white;border:1.5px solid #dbe3ef;border-radius:13px;padding:14px 15px;margin:7px 0;font:inherit;cursor:pointer;transition:.15s}.option:hover{border-color:#60a5fa;background:#f8fbff}.option.selected{border:2px solid var(--blue);background:#eff6ff}.option:disabled{cursor:default}
+button.primary{border:0;border-radius:13px;background:var(--blue);color:white;padding:14px 18px;font:inherit;font-weight:bold;cursor:pointer;width:100%;margin-top:12px}button.primary:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{border:1px solid #cbd5e1;border-radius:12px;background:white;padding:11px 15px;font:inherit;cursor:pointer}
+.feedback{border-radius:15px;padding:16px;line-height:2;margin:14px 0}.good{background:#ecfdf5;border:1px solid #bbf7d0}.bad{background:#fff7ed;border:1px solid #fed7aa}.teach{background:#eff6ff;border:1px solid #bfdbfe;padding:16px;border-radius:14px;line-height:2;margin-top:12px}
+.hidden{display:none!important}.namebox{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.namebox input{flex:1;min-width:180px;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font:inherit}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{border-bottom:1px solid #e2e8f0;padding:10px 7px;text-align:center}th{background:#f1f5f9}td:first-child,th:first-child{text-align:right}
+.total{background:#172554;color:white;border-radius:15px;padding:18px;text-align:center;margin-top:16px}.total strong{font-size:30px;color:#fde68a}
+.small{font-size:12px;color:var(--muted);line-height:1.9}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.actions button{flex:1}
+@media(max-width:520px){body{padding:10px}.panel{padding:15px}.stats{gap:6px}.stat{padding:9px 5px}.stat b{font-size:20px}table{font-size:12px}th,td{padding:8px 3px}}
+@media print{body{background:white;padding:0}.hero{box-shadow:none}.panel{box-shadow:none;break-inside:avoid}.actions,.no-print{display:none!important}.wrap{max-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>🚀 مأموریت نجات دانشمند کوچک</h1>
+  <div class="sub">آکادمی نماد علمی | ویژه دانش‌آموزان پایه نهم<br>هر پاسخ فرصتی برای یادگیری است؛ با دقت پیش برو و رکورد خودت را بساز!</div>
+  <div class="namebox"><input id="studentName" placeholder="نام و نام خانوادگی دانش‌آموز (اختیاری)" maxlength="60"></div>
+  <div class="stats">
+    <div class="stat"><b id="score">۰</b><span>امتیاز کل</span></div>
+    <div class="stat"><b id="rightCount">۰</b><span>پاسخ صحیح</span></div>
+    <div class="stat"><b id="stage">۱ / ۵</b><span>مرحله</span></div>
+  </div>
+</header>
+
+<section class="panel" id="game">
+  <div class="topline"><span id="stageTitle">مرحله ۱: تبدیل عدد به نماد علمی</span><span class="tag" id="mode">چالش اصلی</span></div>
+  <div class="bar"><i id="progress"></i></div>
+  <div class="question" id="question"></div>
+  <div class="hint" id="instruction">یکی از گزینه‌ها را انتخاب کن. پاسخ اشتباه ۲ امتیاز از تو کم می‌کند.</div>
+  <div id="options"></div>
+  <button class="primary" id="submit" disabled>ثبت پاسخ</button>
+  <div id="feedback"></div>
+  <button class="primary hidden" id="continue">ادامه مأموریت ←</button>
+</section>
+
+<section class="panel hidden" id="results">
+  <h2>🏆 کارنامه مأموریت</h2>
+  <div id="studentResult" class="hint"></div>
+  <div class="total">امتیاز نهایی شما<br><strong id="finalScore">۰</strong></div>
+  <p id="message" style="font-weight:bold;text-align:center;line-height:2"></p>
+  <h3>نمره و عملکرد هر سؤال</h3>
+  <div style="overflow-x:auto">
+  <table><thead><tr><th>سؤال</th><th>موضوع</th><th>پاسخ اصلی</th><th>جبرانی</th><th>نمره سؤال</th></tr></thead><tbody id="breakdown"></tbody></table>
+  </div>
+  <p class="small">روش نمره‌دهی: پاسخ صحیح در تلاش اصلی +۱۰، هر پاسخ اشتباه −۲، پاسخ صحیح در سؤال جبرانی +۶. نمره هر سؤال از جمع امتیازهای همان سؤال به دست می‌آید. نمره هر سؤال می‌تواند با تکرار پاسخ‌های اشتباه کاهش پیدا کند.</p>
+  <div class="actions no-print">
+    <button class="primary" onclick="window.print()">🖨️ چاپ / ذخیره PDF</button>
+    <button class="secondary" onclick="location.reload()">بازی دوباره</button>
+  </div>
+  <p class="small no-print">برای ارسال نتیجه، از همین صفحه اسکرین‌شات بگیر یا گزینه چاپ / ذخیره PDF را انتخاب کن و برای معلم بفرست.</p>
+</section>
+</div>
+<script>
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const qs=[
+{topic:"عددهای بزرگ",q:"عدد ۴٬۵۰۰٬۰۰۰ را به نماد علمی تبدیل کن.",o:["۴/۵ × ۱۰⁶","۴۵ × ۱۰⁵","۴/۵ × ۱۰⁵","۴۵۰ × ۱۰⁶"],a:0,why:"در نماد علمی ضریب باید بین ۱ و ۱۰ باشد. ممیز را ۶ خانه به چپ می‌بریم؛ پس ۴٬۵۰۰٬۰۰۰ = ۴/۵ × ۱۰⁶ است.",rq:"عدد ۷۲٬۰۰۰٬۰۰۰ را به نماد علمی تبدیل کن.",ro:["۷/۲ × ۱۰⁷","۷۲ × ۱۰⁷","۷/۲ × ۱۰⁶","۷۲۰ × ۱۰⁵"],ra:0,rwhy:"ممیز را ۷ خانه به چپ می‌بریم؛ بنابراین ۷۲٬۰۰۰٬۰۰۰ = ۷/۲ × ۱۰⁷."},
+{topic:"عددهای کوچک",q:"عدد ۰/۰۰۰۳۲ را به نماد علمی تبدیل کن.",o:["۳/۲ × ۱۰⁻⁴","۳۲ × ۱۰⁻⁴","۳/۲ × ۱۰⁴","۳۲ × ۱۰⁻³"],a:0,why:"برای رسیدن به ۳/۲ ممیز را ۴ خانه به راست می‌بریم؛ بنابراین توان منفی ۴ است.",rq:"عدد ۰/۰۰۰۵۶ را به نماد علمی تبدیل کن.",ro:["۵/۶ × ۱۰⁻⁴","۵۶ × ۱۰⁻⁴","۵/۶ × ۱۰⁴","۵۶ × ۱۰⁻⁵"],ra:0,rwhy:"ممیز را ۴ خانه به راست می‌بریم؛ پس جواب ۵/۶ × ۱۰⁻⁴ است."},
+{topic:"تبدیل به عدد معمولی",q:"عدد ۳/۶ × ۱۰⁵ را به صورت عدد معمولی بنویس.",o:["۳۶۰٬۰۰۰","۳۶٬۰۰۰","۳٬۶۰۰٬۰۰۰","۰/۰۰۰۰۳۶"],a:0,why:"توان مثبت ۵ یعنی ممیز را ۵ خانه به راست می‌بریم. پس جواب ۳۶۰٬۰۰۰ است.",rq:"عدد ۲/۴ × ۱۰⁴ را به صورت معمولی بنویس.",ro:["۲۴٬۰۰۰","۲٬۴۰۰","۲۴۰٬۰۰۰","۰/۰۰۰۲۴"],ra:0,rwhy:"ممیز را ۴ خانه به راست می‌بریم؛ جواب ۲۴٬۰۰۰ است."},
+{topic:"ضرب نمادهای علمی",q:"حاصل (۲ × ۱۰³) × (۳ × ۱۰⁴) کدام است؟",o:["۶ × ۱۰⁷","۵ × ۱۰⁷","۶ × ۱۰¹²","۶ × ۱۰¹"],a:0,why:"در ضرب، ضریب‌ها را ضرب و توان‌ها را جمع می‌کنیم: ۲×۳=۶ و ۳+۴=۷.",rq:"حاصل (۴ × ۱۰²) × (۲ × ۱۰⁵) کدام است؟",ro:["۸ × ۱۰⁷","۶ × ۱۰⁷","۸ × ۱۰¹⁰","۸ × ۱۰³"],ra:0,rwhy:"۴×۲=۸ و ۲+۵=۷؛ پس جواب ۸ × ۱۰⁷ است."},
+{topic:"تقسیم نمادهای علمی",q:"حاصل (۸ × ۱۰⁶) ÷ (۲ × ۱۰²) کدام است؟",o:["۴ × ۱۰⁴","۴ × ۱۰⁸","۶ × ۱۰⁴","۴ × ۱۰³"],a:0,why:"در تقسیم، ضریب‌ها را تقسیم و توان‌ها را از هم کم می‌کنیم: ۸÷۲=۴ و ۶−۲=۴.",rq:"حاصل (۹ × ۱۰⁷) ÷ (۳ × ۱۰³) کدام است؟",ro:["۳ × ۱۰⁴","۶ × ۱۰⁴","۳ × ۱۰¹⁰","۳ × ۱۰³"],ra:0,rwhy:"۹÷۳=۳ و ۷−۳=۴؛ پس جواب ۳ × ۱۰⁴ است."}
+];
+let i=0,mode="main",selected=null,total=0,right=0,records=qs.map(()=>({main:"—",retry:"—",score:0,wrong:0}));
+const $=id=>document.getElementById(id);
+function render(){
+ const q=qs[i], retry=mode==="retry";
+ $("stageTitle").textContent=`مرحله ${fa(i+1)}: ${q.topic}`;
+ $("stage").textContent=`${fa(i+1)} / ۵`;
+ $("mode").textContent=retry?"سؤال جبرانی":"چالش اصلی";
+ $("progress").style.width=(i/qs.length*100)+"%";
+ $("question").textContent=retry?q.rq:q.q;
+ $("instruction").textContent="یک گزینه را انتخاب کن. هر پاسخ اشتباه ۲ امتیاز از امتیاز همین سؤال کم می‌کند.";
+ $("options").innerHTML="";
+ (retry?q.ro:q.o).forEach((v,n)=>{let b=document.createElement("button");b.className="option";b.textContent=["الف) ","ب) ","ج) ","د) "][n]+v;b.onclick=()=>{selected=n;document.querySelectorAll(".option").forEach((x,k)=>x.classList.toggle("selected",k===n));$("submit").disabled=false};$("options").appendChild(b)});
+ $("feedback").innerHTML="";$("continue").classList.add("hidden");$("submit").classList.remove("hidden");$("submit").disabled=true;selected=null;
+ updateStats();
+}
+function updateStats(){$("score").textContent=fa(total);$("rightCount").textContent=fa(right)}
+$("submit").onclick=()=>{
+ if(selected===null)return;
+ const q=qs[i],retry=mode==="retry",correct=selected===(retry?q.ra:q.a),r=records[i];
+ document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+ $("submit").classList.add("hidden");
+ if(correct){
+   if(retry){r.retry="صحیح";r.score+=6;total+=6;right++;$("feedback").innerHTML=`<div class="feedback good"><b>🌟 آفرین! سؤال جبرانی را درست حل کردی.</b><br>۶ امتیاز جایزه گرفتی. این مهارت را یاد گرفتی!</div>`}
+   else{r.main="صحیح";r.score+=10;total+=10;right++;$("feedback").innerHTML=`<div class="feedback good"><b>🎉 عالی! پاسخ درست است.</b><br>۱۰ امتیاز گرفتی. برویم مرحله بعد!</div>`}
+   updateStats();$("continue").textContent=i===qs.length-1?"دیدن کارنامه نهایی":"مرحله بعد ←";$("continue").classList.remove("hidden");
+ }else{
+   r.wrong++;r.score-=2;total-=2;
+   if(retry){r.retry="اشتباه";$("feedback").innerHTML=`<div class="feedback bad"><b>این بار هم اشتباه شد؛ اما ناامید نشو!</b><br>۲ امتیاز کم شد.</div><div class="teach"><b>📘 آموزش پاسخ درست</b><br>پاسخ صحیح: ${q.ro[q.ra]}<br>${q.rwhy}</div>`}
+   else{r.main="اشتباه";$("feedback").innerHTML=`<div class="feedback bad"><b>اشکالی ندارد؛ اشتباه بخشی از یادگیری است.</b><br>۲ امتیاز کم شد.</div><div class="teach"><b>📘 آموزش پاسخ درست</b><br>پاسخ صحیح: ${q.o[q.a]}<br>${q.why}</div>`}
+   updateStats();
+   let b=document.createElement("button");b.className="primary";b.textContent=retry?"تلاش دوباره با همین سؤال جبرانی":"رفتن به سؤال جبرانی مشابه";b.onclick=()=>{mode="retry";render()};$("feedback").appendChild(b);
+ }
+};
+$("continue").onclick=()=>{if(i===qs.length-1){finish()}else{i++;mode="main";render()}};
+function finish(){
+ $("game").classList.add("hidden");$("results").classList.remove("hidden");
+ const name=$("studentName").value.trim();
+ $("studentResult").textContent=`نام دانش‌آموز: ${name||"ثبت نشده"} | تاریخ ثبت نتیجه: ${new Date().toLocaleDateString("fa-IR")}`;
+ $("finalScore").textContent=fa(total);
+ $("message").textContent=total>=40?"🏅 دانشمند پرتلاش! عالی پیش رفتی.":total>=20?"🌱 پیشرفت خوبی داشتی؛ تمرین را ادامه بده!":"💪 هر تمرین تو را قوی‌تر می‌کند؛ دوباره تلاش کن!";
+ $("breakdown").innerHTML="";
+ records.forEach((r,n)=>{let tr=document.createElement("tr");let score=r.score;tr.innerHTML=`<td>${fa(n+1)}</td><td>${qs[n].topic}</td><td>${r.main}</td><td>${r.retry}</td><td><b>${fa(score)}</b></td>`;$("breakdown").appendChild(tr)});
+ $("progress").style.width="100%";window.scrollTo({top:0,behavior:"smooth"});
+}
+render();
+</script>
+</body></html>
